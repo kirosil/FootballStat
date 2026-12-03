@@ -15,12 +15,12 @@ from dotenv import load_dotenv
 load_dotenv()
 
 ## @brief URL подключения к базе данных, полученный из переменной окружения DATABASE_URL.
-api_key = os.getenv("DATABASE_URL")
-if not api_key:
+db_key = os.getenv("DATABASE_URL")
+if not db_key:
     raise RuntimeError("DATABASE_URL не задан")
 
 ## @brief Глобальный движок SQLAlchemy, созданный на основе DATABASE_URL.
-engine = create_engine(api_key)
+engine = create_engine(db_key)
 
 
 def get_session():

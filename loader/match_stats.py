@@ -10,7 +10,7 @@ HEADERS = {
 }
 DB = dict(
     host="localhost", port=5432,
-    dbname="football", user="postgres", password="1224",
+    dbname="football", user="postgres", password=os.getenv("DB_PASS"),
 )
 
 def fetch_stats(fixture_id):
