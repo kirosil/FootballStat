@@ -1,0 +1,21 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,31,88,57"/>
+<area shape="rect" id="Node000001" href="$classapp_1_1models_1_1match__stats.html" title="Пофреймовая статистика команды в рамках матча." alt="" coords="140,107,304,133"/>
+<area shape="poly" id="edge3_Node000000_Node000001" title=" " alt="" coords="84,63,137,92,170,105,164,107,135,97,83,68"/>
+<area shape="rect" id="Node000003" href="$classapp_1_1models_1_1matches.html" title="Таблица матчей." alt="" coords="151,157,294,184"/>
+<area shape="poly" id="edge4_Node000000_Node000003" title=" " alt="" coords="85,64,90,68,105,88,113,108,121,126,137,143,158,157,153,157,134,147,116,129,108,110,100,91,86,71,85,70"/>
+<area shape="rect" id="Node000005" href="$classapp_1_1models_1_1team__leagues.html" title="Связь «команда — лига» (многие&#45;ко&#45;многим)." alt="" coords="136,5,309,32"/>
+<area shape="poly" id="edge5_Node000000_Node000005" title=" " alt="" coords="102,34,137,30,133,33,104,38"/>
+<area shape="rect" id="Node000006" href="$classapp_1_1models_1_1teams.html" title="Таблица футбольных команд." alt="" coords="158,56,286,83"/>
+<area shape="poly" id="edge6_Node000000_Node000006" title=" " alt="" coords="102,49,160,59,155,61,103,55"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="22,81,71,108"/>
+<area shape="poly" id="edge7_Node000002_Node000001" title=" " alt="" coords="86,98,142,107,137,110,87,103"/>
+<area shape="poly" id="edge8_Node000002_Node000003" title=" " alt="" coords="84,114,137,143,170,157,164,157,135,148,83,119"/>
+<area shape="poly" id="edge9_Node000002_Node000005" title=" " alt="" coords="82,71,135,42,169,31,165,34,137,46,85,75"/>
+<area shape="poly" id="edge10_Node000002_Node000006" title=" " alt="" coords="86,86,160,77,156,81,87,92"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="23,132,70,159"/>
+<area shape="poly" id="edge11_Node000004_Node000001" title=" " alt="" coords="85,137,142,130,138,133,86,142"/>
+<area shape="poly" id="edge12_Node000004_Node000003" title=" " alt="" coords="86,148,153,159,148,162,86,154"/>
+<area shape="poly" id="edge13_Node000004_Node000005" title=" " alt="" coords="81,122,86,118,100,98,108,79,116,61,134,42,158,31,154,34,137,46,121,64,113,81,105,101,90,122,84,127"/>
+<area shape="poly" id="edge14_Node000004_Node000006" title=" " alt="" coords="82,121,135,92,169,82,165,85,137,97,85,126"/>
+</map>
