@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
       rel="stylesheet">
     <link rel="stylesheet" href="/static/style.css">
-    <title>Ну какой Зелалем</title>
+    <title>Сравнение</title>
 </head>
 <body>
 <div class="logo-box">
@@ -35,7 +35,7 @@
      <div class="d-flex gap-3">
         <div style="min-width: 200px;">
             <label for="teams" class="mb-2">Выберите команду</label>
-            <select id="teams" name="teams" class=" my-button form-select mb-3" onchange="save(this.value)">
+            <select id="teams" name="teams" class=" my-button form-select mb-3" onchange="save(0,this.value)">
                 {% for item in teams %}
                     <option value="{{ item }}">{{ teams[item] }}</option>
                 {% endfor %}
@@ -49,7 +49,7 @@
          <div class="d-flex flex-column">
             <div>
                 <label for="count" class="mb-2">Кол-во матчей</label>
-                <select id="count" name="count" class="my-button form-select" onchange="save_count(this.value)">
+                <select id="count" name="count" class="my-button form-select" onchange="save_count(0,this.value)">
                     {% for i in range(1,38) %}
                         <option value="{{i}}">{{i}}</option>
                     {% endfor %}
@@ -57,7 +57,7 @@
             </div>
             <div>
                 <label class="mb-2">Как показать</label>
-                <select class="my-button form-select" onchange="save_how_show(this.value)">
+                <select class="my-button form-select" onchange="save_how_show(0,this.value)">
                     <option value="{{1}}">AVG</option>
                     <option value="{{2}}">MIN</option>
                     <option value="{{3}}">MAX</option>
@@ -65,7 +65,7 @@
             </div>
             <div>
                 <label class="mb-2">Дома/в гостях</label>
-                <select class="my-button form-select" onchange="save_where_played(this.value)">
+                <select class="my-button form-select" onchange="save_where_played(0,this.value)">
                     <option value="{{3}}">Все</option>
                     <option value="{{1}}">Дома</option>
                     <option value="{{2}}">В гостях</option>
@@ -122,7 +122,7 @@
          <div class="d-flex flex-column">
             <div>
                 <label for="count" class="mb-2">Кол-во матчей</label>
-                <select id="count-2" name="count" class="my-button form-select" onchange="save_count_2(this.value)">
+                <select id="count-2" name="count" class="my-button form-select" onchange="save_count(1,this.value)">
                     {% for i in range(1,38) %}
                         <option value="{{i}}">{{i}}</option>
                     {% endfor %}
@@ -130,7 +130,7 @@
             </div>
             <div>
                 <label class="mb-2">Как показать</label>
-                <select class="my-button form-select" onchange="save_how_show_2(this.value)">
+                <select class="my-button form-select" onchange="save_how_show(1,this.value)">
                     <option value="{{1}}">AVG</option>
                     <option value="{{2}}">MIN</option>
                     <option value="{{3}}">MAX</option>
@@ -138,7 +138,7 @@
             </div>
             <div>
                 <label class="mb-2">Дома/в гостях</label>
-                <select class="my-button form-select" onchange="save_where_played_2(this.value)">
+                <select class="my-button form-select" onchange="save_where_played(1,this.value)">
                     <option value="{{3}}">Все</option>
                     <option value="{{1}}">Дома</option>
                     <option value="{{2}}">В гостях</option>
@@ -147,7 +147,7 @@
          </div>
          <div style="min-width: 200px;">
             <label for="teams" class="mb-2">Выберите команду</label>
-            <select id="teams-2" name="teams" class=" my-button form-select mb-3" onchange="save_2(this.value)">
+            <select id="teams-2" name="teams" class=" my-button form-select mb-3" onchange="save(1,this.value)">
                 {% for item in teams %}
                     <option value="{{ item }}">{{ teams[item] }}</option>
                 {% endfor %}
@@ -167,8 +167,20 @@
      hx-swap="none"
    hx-on::config-request="
         const body = {
-            team:  {  team_id: TeamId,  matches_count: MatchCount,  where_played: WherePlayed,  how_show: HowShow,  stats: AllStatsArray },
-            team2: { team_id: TeamId_2, matches_count: MatchCount_2, where_played: WherePlayed_2, how_show: HowShow_2, stats: AllStatsArray }
+        team: {
+            team_id: AppState.teams[0].teamId,
+            matches_count: AppState.teams[0].matchCount,
+            where_played: AppState.teams[0].wherePlayed,
+            how_show: AppState.teams[0].howShow,
+            stats: AppState.AllStatsArray
+        },
+        team2: {
+            team_id: AppState.teams[1].teamId,
+            matches_count: AppState.teams[1].matchCount,
+            where_played: AppState.teams[1].wherePlayed,
+            how_show: AppState.teams[1].howShow,
+            stats: AppState.AllStatsArray
+        }
         };
         event.detail.parameters = body;
 

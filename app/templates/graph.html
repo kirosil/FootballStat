@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
       rel="stylesheet">
     <link rel="stylesheet" href="/static/style.css">
-    <title>Я сварил не то</title>
+    <title>Форма</title>
 </head>
 <body>
 <div class="logo-box">
@@ -34,7 +34,7 @@
  <div class="d-flex justify-content-between align-items-start gap-4">
         <div style="min-width: 200px;">
             <label for="teams" class="mb-2">Выберите команду</label>
-            <select id="teams" name="teams" class=" my-button form-select mb-3" onchange="save(this.value)">
+            <select id="teams" name="teams" class=" my-button form-select mb-3" onchange="save(2,this.value)">
                 {% for item in teams %}
                     <option value="{{ item }}">{{ teams[item] }}</option>
                 {% endfor %}
@@ -49,7 +49,7 @@
         <div class="d-flex gap-3 flex-wrap justify-content-center">
             <div>
                 <label for="count" class="mb-2">Кол-во матчей</label>
-                <select id="count" name="count" class="my-button form-select" onchange="save_count_comp(this.value)">
+                <select id="count" name="count" class="my-button form-select" onchange="save_count(2,this.value)">
                     {% for i in range(5,38) %}
                         <option value="{{i}}">{{i}}</option>
                     {% endfor %}
@@ -58,7 +58,7 @@
 
             <div>
                 <label class="mb-2">Дома/в гостях</label>
-                <select class="my-button form-select" onchange="save_where_played(this.value)">
+                <select class="my-button form-select" onchange="save_where_played(2,this.value)">
                     <option value="{{3}}">Все</option>
                     <option value="{{1}}">Дома</option>
                     <option value="{{2}}">В гостях</option>
@@ -71,10 +71,10 @@
     hx-ext="json-enc"
      hx-swap="none"
     hx-vals='js:{
-            team_id: TeamId,
-            matches_count: MatchCountCompare,
-            where_played: WherePlayed,
-            stats: CurrStat
+            team_id: AppState.teams[2].teamId,
+            matches_count: AppState.teams[2].matchCount,
+            where_played: AppState.teams[2].wherePlayed,
+            stats: AppState.AllStatsArray[0]
         }'
     hx-on::after-request="PutStat(event)"
     style="">
@@ -84,37 +84,37 @@
         <div class="d-flex flex-column gap-2 text-end" style="min-width: 200px;">
             <div>
                 <label>
-                    <input id="shots" type="radio" name="stats" value="shots" onchange="save_stat(this.value, this.checked)"> Удары
+                    <input id="shots" type="radio" name="stats" value="shots" onchange="save_stat(  this.value, this.checked, true)"> Удары
                 </label>
             </div>
             <div>
                 <label>
-                    <input id="shots_on_goal" type="radio" name="stats" value="shots_on_goal" onchange="save_stat(this.value, this.checked)"> Удары в створ
+                    <input id="shots_on_goal" type="radio" name="stats" value="shots_on_goal" onchange="save_stat(this.value, this.checked, true)"> Удары в створ
                 </label>
             </div>
             <div>
                 <label>
-                    <input id="offsides" type="radio" name="stats" value="offsides" onchange="save_stat(this.value, this.checked)"> Оффсайды
+                    <input id="offsides" type="radio" name="stats" value="offsides" onchange="save_stat(this.value, this.checked, true)"> Оффсайды
                 </label>
             </div>
             <div>
                 <label>
-                    <input id="corners" type="radio" name="stats" value="corners" onchange="save_stat(this.value, this.checked)"> Угловые
+                    <input id="corners" type="radio" name="stats" value="corners" onchange="save_stat(this.value, this.checked, true)"> Угловые
                 </label>
             </div>
             <div>
                 <label>
-                    <input id="yellow_cards" type="radio" name="stats" value="yellow_cards" onchange="save_stat(this.value, this.checked)"> Желтые карточки
+                    <input id="yellow_cards" type="radio" name="stats" value="yellow_cards" onchange="save_stat(this.value, this.checked, true)"> Желтые карточки
                 </label>
             </div>
             <div>
                 <label>
-                    <input id="red_cards" type="radio" name="stats" value="red_cards" onchange="save_stat(this.value, this.checked)"> Красные карточки
+                    <input id="red_cards" type="radio" name="stats" value="red_cards" onchange="save_stat(this.value, this.checked, true)"> Красные карточки
                 </label>
             </div>
             <div>
                 <label>
-                    <input id="possession" type="radio" name="stats" value="possession" onchange="save_stat(this.value, this.checked)"> Владение мячом
+                    <input id="possession" type="radio" name="stats" value="possession" onchange="save_stat(this.value, this.checked, true)"> Владение мячом
                 </label>
             </div>
         </div>

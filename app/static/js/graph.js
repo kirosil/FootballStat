@@ -1,13 +1,5 @@
 let myChart = null;
 
-function save_count_comp(value) {
-    if (window.MatchCountCompare != value) window.Is_chage = true;
-    window.MatchCountCompare = value;
-}
-function save_stat(value, flag) {
-    if (flag) window.CurrStat = value;
-
-}
 function PutStat(event) {
 
         const ctx = document.getElementById('13').getContext('2d');
@@ -32,7 +24,7 @@ function PutStat(event) {
       data: {
         labels: data_[1],
         datasets: [{
-          label: trans[window.CurrStat],
+          label: trans[window.AppState.AllStatsArray[0]],
           data: data_[0],
           backgroundColor: 'rgba(168, 85, 247, 0.2)',
           borderColor: '#a855f7',

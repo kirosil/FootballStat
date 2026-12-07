@@ -1,12 +1,15 @@
-window.Is_chage = false;
-window.TeamId = 33;
-window.MatchCount = 1;
-window.HowShow = 1;
-window.WherePlayed = 3;
-window.AllStatsSet = new Set();
-window.AllStatsArray = [];
-window.CurrStat = "";
-window.MatchCountCompare = 5;
+window.AppState = {
+    page: "",
+    isChanged: false,
+    AllStatsSet: new Set(),
+    AllStatsArray:[],
+    currStat: "",
+    teams: [
+        { teamId: 33, matchCount: 1, howShow: 1, wherePlayed: 3 },
+        { teamId: 33, matchCount: 1, howShow: 1, wherePlayed: 3 },
+        { teamId: 33, matchCount: 5, howShow: 1, wherePlayed: 3 }
+    ]
+};
 const trans = {
     "shots": "Удары",
     "shots_on_goal": "Удары в створ",
@@ -37,35 +40,42 @@ const icons = {
     "possession": "/static/images/possession.svg"
 };
 
-function save(value, teams = window.teamsData) {
-    if (window.TeamId != value) window.Is_chage = true;
-    window.TeamId = value;
-    const img = document.getElementById("team_logo");
+function save(index,value, teams = window.teamsData) {
+     const t = window.AppState.teams[index];
+    if (t.teamId !== value) window.AppState.isChanged = true;
+    t.teamId = value;
+
+    const img = document.getElementById((index === 0||index===2) ? "team_logo" : "team_logo_2");
     img.src = "https://media.api-sports.io/football/teams/" + value + ".png";
-    document.getElementById("team_logo_text").textContent = teams[value];
+    document.getElementById((index === 0||index===2) ? "team_logo_text" : "team_logo_text_2").textContent = teams[value];
 }
 window.addEventListener("load", () => {
-    save(window.TeamId);
+    save(0,window.AppState.teams[0].teamId);
 });
-function save_count(value) {
-    if (window.MatchCount != value) window.Is_chage = true;
-    window.MatchCount = value;
+function save_count(index,value) {
+    const t = window.AppState.teams[index];
+    if (t.matchCount !== value) window.AppState.isChanged = true;
+    t.matchCount = value;
 }
 
-function save_how_show(value) {
-    if (window.HowShow != value) window.Is_chage = true;
-    window.HowShow = value;
+function save_how_show(index,value) {
+    const t = window.AppState.teams[index];
+    if (t.howShow !== value) window.AppState.isChanged = true;
+    t.howShow = value;
 }
 
-function save_where_played(value) {
-    if (window.WherePlayed != value) window.Is_chage = true;
-    window.WherePlayed = value;
+function save_where_played(index,value) {
+    const t = window.AppState.teams[index];
+    if (t.wherePlayed !== value) window.AppState.isChanged = true;
+    t.wherePlayed = value;
 }
 
-function save_stat(value, flag) {
-    if (flag) window.AllStatsSet.add(value);
-    else window.AllStatsSet.delete(value);
-    window.AllStatsArray = [...window.AllStatsSet];
+function save_stat(value, flag, is_graph=false) {
+    if(is_graph)  window.AppState.AllStatsSet.delete(window.AppState.AllStatsArray[0]);
+    if (flag) window.AppState.AllStatsSet.add(value);
+    else window.AppState.AllStatsSet.delete(value);
+
+    window.AppState.AllStatsArray = [...window.AppState.AllStatsSet];
 }
 function getStatBox(k) {
     return document.querySelector(`.stat-box[data-stat-index="${k}"]`);

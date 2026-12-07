@@ -1,33 +1,5 @@
-window.TeamId_2 = 33;
-window.MatchCount_2 = 1;
-window.HowShow_2 = 1;
-window.WherePlayed_2 = 3;
-
-function save_2(value, teams = window.teamsData) {
-    if (window.TeamId_2 != value) window.Is_chage = true;
-    window.TeamId_2 = value;
-    const img = document.getElementById("team_logo_2");
-    img.src = "https://media.api-sports.io/football/teams/" + value + ".png";
-    document.getElementById("team_logo_text_2").textContent = teams[value];
-}
-
-function save_count_2(value) {
-    if (window.MatchCount_2 != value) window.Is_chage = true;
-    window.MatchCount_2 = value;
-}
-
-function save_how_show_2(value) {
-    if (window.HowShow_2 != value) window.Is_chage = true;
-    window.HowShow_2 = value;
-}
-
-function save_where_played_2(value) {
-    if (window.WherePlayed_2 != value) window.Is_chage = true;
-    window.WherePlayed_2 = value;
-}
-
 window.addEventListener("load", () => {
-    save_2(window.TeamId_2);
+    save(1,window.AppState.teams[1].teamId);
 });
 
 function PutStat(event) {
@@ -44,10 +16,10 @@ function PutStat(event) {
 
     let k = 0;
     for (let i = 0; i < 7; i++) {
-        if (i < window.AllStatsArray.length) {
-            if (window.AllStatsArray[i] == "possession") {
+        if (i < window.AppState.AllStatsArray.length) {
+            if (window.AppState.AllStatsArray[i] == "possession") {
                 const statBox = getStatBox(POSSESSION_BOX_INDEX);
-                getRole(statBox, 'stat-name').textContent = trans[window.AllStatsArray[i]];
+                getRole(statBox, 'stat-name').textContent = trans[window.AppState.AllStatsArray[i]];
                 const v1 = getRole(statBox, 'stat-value-1');
                 const v2 = getRole(statBox, 'stat-value-2');
                 v1.textContent = data[i] + "%";
@@ -67,14 +39,14 @@ function PutStat(event) {
                     box.appendChild(img);
                 }
             } else {
-                const statName = window.AllStatsArray[i];
+                const statName = window.AppState.AllStatsArray[i];
                 const statBox = getStatBox(k);
                 const textDiv = getRole(statBox, 'stat-name');
                 const v1 = getRole(statBox, 'stat-value-1');
                 const v2 = getRole(statBox, 'stat-value-2');
                 const box = getRole(statBox, 'stat-icon-1');
 
-                if (box.childElementCount == 0 || statName != reverse_trans[textDiv.textContent] || window.Is_chage) {
+                if (box.childElementCount == 0 || statName != reverse_trans[textDiv.textContent] || window.AppState.isChanged) {
                     v1.textContent = data[i];
                     v2.textContent = data_2[i];
                     if (who_win[i] == 0) {
@@ -105,5 +77,5 @@ function PutStat(event) {
             k++;
         }
     }
-    window.Is_chage = false;
+    window.AppState.isChanged = false;
 }
