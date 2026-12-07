@@ -48,15 +48,15 @@ class team_leagues(SQLModel, table=True):
     ## @brief Идентификатор команды.
     team_id: int = Field(primary_key=True)
     ## @brief Идентификатор лиги.
-    league_id: int = Field(nullable=False)
+    league_id: int = Field(primary_key=True)
 
 
 ## @brief Пофреймовая статистика команды в рамках матча.
 class match_stats(SQLModel, table=True):
     ## @brief Идентификатор матча.
-    match_id: int = Field(nullable=False,foreign_key="match_id", primary_key=True)
+    match_id: int = Field(nullable=False,foreign_key="matches.id", primary_key=True)
     ## @brief Идентификатор команды.
-    team_id: int = Field(nullable=False,foreign_key="team_id", primary_key=True)
+    team_id: int = Field(nullable=False,foreign_key="teams.id", primary_key=True)
     ## @brief Признак игры дома (True — дома, False — в гостях).
     is_home: bool = Field(nullable=False)
     ## @brief Количество ударов.

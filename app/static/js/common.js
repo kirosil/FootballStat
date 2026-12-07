@@ -6,7 +6,7 @@ window.WherePlayed = 3;
 window.AllStatsSet = new Set();
 window.AllStatsArray = [];
 window.CurrStat = "";
-
+window.MatchCountCompare = 5;
 const trans = {
     "shots": "Удары",
     "shots_on_goal": "Удары в створ",

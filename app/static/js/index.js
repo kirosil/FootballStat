@@ -2,6 +2,12 @@
 
 function PutStat(event) {
     const data = JSON.parse(event.detail.xhr.responseText);
+    const xhr=event.detail.xhr;
+     if(xhr.status!=200)
+        {
+            alert(<data></data>.detail||"Ошибка запроса")
+            return;
+        }
     let k = 0;
     for (let i = 0; i < 7; i++) {
         if (i < window.AllStatsArray.length) {

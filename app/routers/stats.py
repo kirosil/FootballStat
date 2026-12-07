@@ -9,16 +9,15 @@
 from app import schemas, config, crud
 from fastapi import APIRouter, Request
 from fastapi.params import Depends
-from sqlalchemy.orm import Session
-from fastapi.templating import Jinja2Templates
+from sqlalchemy.ext.asyncio import AsyncSession
 from fastapi import HTTPException, status
 router = APIRouter()
 
 
 
 @router.post("/stats/team")
-def get_team_stats(request: Request, team: schemas.Team,
-                   session: Session = Depends(config.get_session)):
+async def get_team_stats(request: Request, team: schemas.Team,
+                   session: AsyncSession = Depends(config.get_session)):
     """
     @brief Возвращает агрегированную статистику одной команды.
 
@@ -35,13 +34,17 @@ def get_team_stats(request: Request, team: schemas.Team,
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Необходимо выбрать не более 38 матчей")
-    stats = crud.get_team_stats(team, session)
+    if (len(team.stats)==0):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Необходимо выбрать метрику")
+    stats = await crud.get_team_stats(team, session)
     return stats
 
 
 @router.post("/stats/compare")
-def compare_teams_stats(team: schemas.Team, team2: schemas.Team,
-                        session: Session = Depends(config.get_session)):
+async def compare_teams_stats(team: schemas.Team, team2: schemas.Team,
+                        session: AsyncSession = Depends(config.get_session)):
     """
     @brief Сравнивает статистику двух команд.
 
@@ -67,14 +70,19 @@ def compare_teams_stats(team: schemas.Team, team2: schemas.Team,
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Необходимо выбрать не более 38 матчей")
-    return (crud.compare_teams_stats(team, team2, session),
-            crud.get_team_stats(team, session),
-            crud.get_team_stats(team2, session))
+    if (len(team.stats)==0 and len(team2.stats)==0):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Необходимо выбрать метрику")
+    compare=await crud.compare_teams_stats(team, team2, session)
+    res1=await crud.get_team_stats(team, session)
+    res2=await crud.get_team_stats(team2, session)
+    return (compare, res1, res2)
 
 
 @router.post("/stats/trend")
-def get_team_trend(team: schemas.TeamTrend,
-                   session: Session = Depends(config.get_session)):
+async def get_team_trend(team: schemas.TeamTrend,
+                   session: AsyncSession = Depends(config.get_session)):
     """
     @brief Возвращает тренд выбранной метрики команды по матчам.
 
@@ -90,4 +98,9 @@ def get_team_trend(team: schemas.TeamTrend,
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Необходимо выбрать не более 38 матчей")
-    return crud.get_team_trend(team, session)
+    if (team.stats==""):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Необходимо выбрать метрику")
+    result= await crud.get_team_trend(team, session)
+    return result

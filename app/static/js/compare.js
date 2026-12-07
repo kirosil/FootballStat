@@ -31,9 +31,16 @@ window.addEventListener("load", () => {
 });
 function PutStat(event) {
     const array = JSON.parse(event.detail.xhr.responseText);
+
     const who_win = array[0];
     const data = array[1];
     const data_2 = array[2];
+    const xhr=event.detail.xhr;
+     if(xhr.status!=200)
+        {
+            alert(array.detail||"Ошибка запроса")
+            return;
+        }
     let k = 0;
     for (let i = 0; i < 7; i++) {
         if (i < window.AllStatsArray.length) {

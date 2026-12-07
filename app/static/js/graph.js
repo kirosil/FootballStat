@@ -1,5 +1,9 @@
 let myChart = null;
 
+function save_count_comp(value) {
+    if (window.MatchCountCompare != value) window.Is_chage = true;
+    window.MatchCountCompare = value;
+}
 function save_stat(value, flag) {
     if (window.CurrStat != "") {
         document.getElementById(window.CurrStat).checked = false;
@@ -12,6 +16,12 @@ function PutStat(event) {
         const raw = event.detail.xhr.responseText;
         console.log('raw:', raw);
         const data_ = JSON.parse(raw);
+        const xhr=event.detail.xhr;
+        if(xhr.status!=200)
+        {
+            alert(data_.detail||"Ошибка запроса")
+            return;
+        }
         console.log('labels:', data_[1]);
         console.log('values:', data_[0]);
 

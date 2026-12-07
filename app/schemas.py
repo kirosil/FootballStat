@@ -6,7 +6,7 @@
 """
 from enum import IntEnum, Enum
 from pydantic import BaseModel
-from typing import List
+from typing import List,Union
 
 class WherePlayed(IntEnum):
     HOME = 1
@@ -44,7 +44,7 @@ class Team(BaseModel):
     ## @brief Тип агрегации: 1 — среднее, 2 — минимум, 3 — максимум.
     how_show: HowShow
     ## @brief Список метрик для расчёта.
-    stats: List[StatName]
+    stats: List[Union[StatName, str]]
 
 
 ## @brief Параметры запроса тренда одной метрики команды.
@@ -56,4 +56,4 @@ class TeamTrend(BaseModel):
     ## @brief Место игры: 1 — дома, 2 — в гостях, 3 — все.
     where_played: WherePlayed
     ## @brief Название метрики (одна).
-    stats: StatName
+    stats: Union[StatName, str]

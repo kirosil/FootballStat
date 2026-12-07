@@ -8,12 +8,12 @@
 """
 
 from sqlalchemy import select, func, and_, desc, ColumnElement
-from sqlalchemy.orm import Session
+from sqlalchemy.ext.asyncio import AsyncSession
 from app import models, schemas
 from sqlalchemy import create_engine
 from typing import Any
 
-def get_base_query(team: schemas.Team, session: Session):
+def get_base_query(team: schemas.Team, session: AsyncSession):
     help_request = (
         select(
             models.match_stats.team_id,
@@ -31,11 +31,10 @@ def get_base_query(team: schemas.Team, session: Session):
         .join(models.matches, models.match_stats.match_id == models.matches.id)
         .where(models.match_stats.team_id == team.team_id)
         .order_by(desc(models.matches.match_date))
-        .limit(team.matches_count)
     )
     return help_request
 
-def get_all_teams(session: Session):
+async def get_all_teams(session: AsyncSession):
     """
     @brief Возвращает словарь всех команд, участвующих хотя бы в одной лиге.
 
@@ -47,11 +46,11 @@ def get_all_teams(session: Session):
                .join(models.team_leagues, models.teams.id == models.team_leagues.team_id)
                .group_by(models.teams.id, models.teams.name)
                .order_by(models.teams.id, models.teams.name))
-    rows = session.execute(request).all()
+    rows = (await session.execute(request)).all()
     return {team_id: name for team_id, name in rows}
 
 
-def get_team(session: Session, team_id: int):
+async def get_team(session: AsyncSession, team_id: int):
     """
     @brief Возвращает название команды по её идентификатору.
 
@@ -61,11 +60,11 @@ def get_team(session: Session, team_id: int):
             (пустой список, если команда не найдена).
     """
     request = select(models.teams.name).where(models.teams.id == team_id)
-    team_by_id = session.execute(request).scalars().all()
+    team_by_id = (await session.execute(request)).scalars().all()
     return team_by_id
 
 
-def get_team_stats(team: schemas.Team, session: Session):
+async def get_team_stats(team: schemas.Team, session: AsyncSession):
     """
     @brief Вычисляет агрегированную статистику команды по выбранным метрикам.
 
@@ -80,9 +79,11 @@ def get_team_stats(team: schemas.Team, session: Session):
     help_request = get_base_query(team, session)
 
     if team.where_played == schemas.WherePlayed.HOME:
-        help_request = help_request.where(models.match_stats.is_home == True)
+        help_request = help_request.where(models.match_stats.is_home == True).limit(team.matches_count)
     if team.where_played == schemas.WherePlayed.AWAY:
-        help_request = help_request.where(models.match_stats.is_home == False)
+        help_request = help_request.where(models.match_stats.is_home == False).limit(team.matches_count)
+    if team.where_played == schemas.WherePlayed.ALL:
+        help_request = help_request.limit(team.matches_count)
     help_table = help_request.subquery()
     res = []
     for stat in team.stats:
@@ -101,11 +102,14 @@ def get_team_stats(team: schemas.Team, session: Session):
                 request = agg(help_table.c.red_cards, team.how_show)
             case schemas.StatName.POSSESSION:
                 request = agg(help_table.c.possession, team.how_show)
-        res.append(round(session.execute(request).scalar(), 1))
+            case _:
+                raise ValueError("Значение не найдено")
+        val = (await session.execute(request)).scalar()
+        res.append(round(val, 1))
     return res
 
 
-def compare_teams_stats(team: schemas.Team, team2: schemas.Team, session: Session):
+async def compare_teams_stats(team: schemas.Team, team2: schemas.Team, session: AsyncSession):
     """
     @brief Сравнивает агрегированные метрики двух команд.
 
@@ -119,8 +123,8 @@ def compare_teams_stats(team: schemas.Team, team2: schemas.Team, session: Sessio
             по каждой метрике (или 3 при равенстве).
     """
     compare_res = []
-    team1_res = get_team_stats(team, session)
-    team2_res = get_team_stats(team2, session)
+    team1_res = await get_team_stats(team, session)
+    team2_res = await get_team_stats(team2, session)
 
     for i in range(0, len(team.stats)):
         if team1_res[i] > team2_res[i]:
@@ -132,7 +136,7 @@ def compare_teams_stats(team: schemas.Team, team2: schemas.Team, session: Sessio
     return compare_res
 
 
-def get_team_trend(team: schemas.TeamTrend, session: Session):
+async def get_team_trend(team: schemas.TeamTrend, session: AsyncSession):
     """
     @brief Строит тренд выбранной метрики команды по последним матчам.
 
@@ -148,13 +152,14 @@ def get_team_trend(team: schemas.TeamTrend, session: Session):
     opp_is_away = False
 
     if team.where_played == schemas.WherePlayed.HOME:
-        help_request = help_request.where(models.match_stats.is_home == True)
+        help_request = help_request.where(models.match_stats.is_home == True).limit(team.matches_count)
         opp_is_away = True
     if team.where_played == schemas.WherePlayed.AWAY:
-        help_request = help_request.where(models.match_stats.is_home == False)
+        help_request = help_request.where(models.match_stats.is_home == False).limit(team.matches_count)
         opp_is_home = True
-
-    rows = session.execute(help_request).all()
+    if team.where_played == schemas.WherePlayed.ALL:
+        help_request = help_request.limit(team.matches_count)
+    rows = (await session.execute(help_request)).all()
 
     opponent_ids = []
     for row in rows:
@@ -165,9 +170,9 @@ def get_team_trend(team: schemas.TeamTrend, session: Session):
 
     names_map = {}
     if opponent_ids:
-        name_rows = session.execute(
+        name_rows = (await session.execute(
             select(models.teams.id, models.teams.name).where(models.teams.id.in_(opponent_ids))
-        ).all()
+        )).all()
         names_map = {tid: name for tid, name in name_rows}
 
     stat_attr = team.stats.value
@@ -192,16 +197,4 @@ def agg(col: ColumnElement[Any], how_show: int):
         request = select(func.min(col))
     else:
         request = select(func.max(col))
-    return request
-
-
-def agg_compare(col: ColumnElement[Any], i: int):
-    """
-    @brief Формирует SELECT-запрос значения колонки для i-й строки.
-
-    @param col Колонка выборки.
-    @param i Смещение строки (0 — самая свежая).
-    @return Select Скалярный SELECT-запрос с LIMIT 1 OFFSET i.
-    """
-    request = select(col).limit(1).offset(i)
     return request

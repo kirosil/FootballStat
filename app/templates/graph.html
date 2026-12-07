@@ -49,7 +49,7 @@
         <div class="d-flex gap-3 flex-wrap justify-content-center">
             <div>
                 <label for="count" class="mb-2">Кол-во матчей</label>
-                <select id="count" name="count" class="my-button form-select" onchange="save_count(this.value)">
+                <select id="count" name="count" class="my-button form-select" onchange="save_count_comp(this.value)">
                     {% for i in range(5,38) %}
                         <option value="{{i}}">{{i}}</option>
                     {% endfor %}
@@ -72,7 +72,7 @@
      hx-swap="none"
     hx-vals='js:{
             team_id: TeamId,
-            matches_count: MatchCount,
+            matches_count: MatchCountCompare,
             where_played: WherePlayed,
             stats: CurrStat
         }'
