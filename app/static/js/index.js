@@ -5,7 +5,7 @@ function PutStat(event) {
     const xhr=event.detail.xhr;
      if(xhr.status!=200)
         {
-            alert(<data></data>.detail||"Ошибка запроса")
+            alert(data.detail||"Ошибка запроса")
             return;
         }
     let k = 0;
