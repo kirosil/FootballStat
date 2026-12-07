@@ -70,7 +70,7 @@ async def compare_teams_stats(team: schemas.Team, team2: schemas.Team,
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Необходимо выбрать не более 38 матчей")
-    if (len(team.stats)==0 and len(team2.stats)==0):
+    if (len(team.stats)==0 or len(team2.stats)==0):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Необходимо выбрать метрику")
@@ -98,9 +98,12 @@ async def get_team_trend(team: schemas.TeamTrend,
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Необходимо выбрать не более 38 матчей")
-    if (team.stats==""):
+    try:
+        team.stats = schemas.StatName(team.stats)
+    except ValueError:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Необходимо выбрать метрику")
+            detail="Необходимо выбрать метрику"
+        )
     result= await crud.get_team_trend(team, session)
     return result

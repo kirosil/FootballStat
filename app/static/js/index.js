@@ -2,19 +2,19 @@
 
 function PutStat(event) {
     const data = JSON.parse(event.detail.xhr.responseText);
-    const xhr=event.detail.xhr;
-     if(xhr.status!=200)
-        {
-            alert(data.detail||"Ошибка запроса")
-            return;
-        }
+    const xhr = event.detail.xhr;
+    if (xhr.status != 200) {
+        alert(data.detail || "Ошибка запроса");
+        return;
+    }
     let k = 0;
     for (let i = 0; i < 7; i++) {
         if (i < window.AllStatsArray.length) {
             if (window.AllStatsArray[i] == "possession") {
-                document.getElementById("6").textContent = trans[window.AllStatsArray[i]];
-                document.getElementById("13").textContent = data[i] + "%";
-                const box = document.getElementById("20");
+                const statBox = getStatBox(POSSESSION_BOX_INDEX);
+                getRole(statBox, 'stat-name').textContent = trans[window.AllStatsArray[i]];
+                getRole(statBox, 'stat-value-1').textContent = data[i] + "%";
+                const box = getRole(statBox, 'stat-icon-1');
                 if (box.childElementCount == 0) {
                     const img = document.createElement("img");
                     img.src = "/static/images/possession.png";
@@ -23,28 +23,30 @@ function PutStat(event) {
                 }
             } else {
                 const statName = window.AllStatsArray[i];
-                const textDiv = document.getElementById(k.toString());
-                const box = document.getElementById((k + 14).toString());
+                const statBox = getStatBox(k);
+                const textDiv = getRole(statBox, 'stat-name');
+                const valueDiv = getRole(statBox, 'stat-value-1');
+                const box = getRole(statBox, 'stat-icon-1');
 
                 if (box.childElementCount == 0 || statName != reverse_trans[textDiv.textContent] || window.Is_chage) {
-                    document.getElementById((k + 7).toString()).textContent = data[i];
+                    valueDiv.textContent = data[i];
                     textDiv.textContent = trans[statName];
 
                     if (box.childElementCount != 0) {
-                        document.getElementById("id_to_remove" + k.toString()).remove();
+                        box.innerHTML = "";
                     }
                     const img = document.createElement("img");
                     img.src = icons[statName];
-                    img.id = "id_to_remove" + k.toString();
                     img.className = "stat-icon";
                     box.appendChild(img);
                 }
                 k++;
             }
         } else {
-            document.getElementById(k.toString()).textContent = "";
-            document.getElementById((k + 7).toString()).textContent = "";
-            document.getElementById((k + 14).toString()).textContent = "";
+            const statBox = getStatBox(k);
+            getRole(statBox, 'stat-name').textContent = "";
+            getRole(statBox, 'stat-value-1').textContent = "";
+            getRole(statBox, 'stat-icon-1').innerHTML = "";
             k++;
         }
     }

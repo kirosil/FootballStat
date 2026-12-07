@@ -67,3 +67,10 @@ function save_stat(value, flag) {
     else window.AllStatsSet.delete(value);
     window.AllStatsArray = [...window.AllStatsSet];
 }
+function getStatBox(k) {
+    return document.querySelector(`.stat-box[data-stat-index="${k}"]`);
+}
+function getRole(statBox, role) {
+    return statBox ? statBox.querySelector(`[data-role="${role}"]`) : null;
+}
+const POSSESSION_BOX_INDEX = 6;

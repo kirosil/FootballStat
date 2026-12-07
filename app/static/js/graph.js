@@ -5,10 +5,8 @@ function save_count_comp(value) {
     window.MatchCountCompare = value;
 }
 function save_stat(value, flag) {
-    if (window.CurrStat != "") {
-        document.getElementById(window.CurrStat).checked = false;
-    }
     if (flag) window.CurrStat = value;
+
 }
 function PutStat(event) {
 
