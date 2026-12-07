@@ -48,7 +48,7 @@ app/
 │   ├── stats.py         # API-эндпоинты: /stats/team, /stats/compare, /stats/trend
 │   └── teams.py         # HTML-страницы: /, /compare, /graph
 ├── templates/           # Jinja2-шаблоны: index.html, compare.html, graph.html
-└── static/              # Статические файлы: htmx.min.js, json-enc.js, chart.umd.js, style.css, images/
+└── static/              # Статические файлы: htmx.min.js, json-enc.js, chart.umd.js, style.css, images/, js/
 ```
 
 ---
@@ -90,4 +90,4 @@ app/
    1. Установите зависимости: `pip install -r requirements.txt`
    2. Создайте файл `.env` и укажите `DATABASE_URL=postgresql://...`
    3. Запустите сервер: `uvicorn app.main:app --reload` 
-4. Активировать папку: `.\.venv\Scripts\Activate.ps1`
+   4. Активировать папку: `.\.venv\Scripts\Activate.ps1`
