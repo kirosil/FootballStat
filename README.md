@@ -87,7 +87,4 @@ app/
 * `agg(col, how_show)` / `agg_compare(col, i)` — вспомогательные функции для динамической SQL-агрегации.
 
 ## Как запустить
-   1. Установите зависимости: `pip install -r requirements.txt`
-   2. Создайте файл `.env` и укажите `DATABASE_URL=postgresql://...`
-   3. Запустите сервер: `uvicorn app.main:app --reload` 
-   4. Активировать папку: `.\.venv\Scripts\Activate.ps1`
+   1. Активировать папку: `.\.venv\Scripts\Activate.ps1`
