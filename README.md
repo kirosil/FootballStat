@@ -82,7 +82,7 @@ app/
 * `get_all_teams(session)` — возвращает словарь `{id: name}` всех команд, участвующих в лигах.
 * `get_team(session, team_id)` — возвращает название команды по её `id`.
 * `get_team_stats(team, session)` — возвращает список агрегированных значений по выбранным метрикам.
-* `compare_teams_stats(team, team2, session)` — сравнивает показатели и возвращает список победителей по каждой метрике (`team_id`, `team2.team_id` или `None` при равенстве).
+* `compare_teams_stats(team, team2, session)` — сравнивает показатели и возвращает кортеж список результатов сравнения (0 — первая команда, 1 — вторая, 3 — ничья).`
 * `get_team_trend(team, session)` — возвращает значения метрики по матчам в хронологическом порядке вместе с именами соперников.
 * `agg(col, how_show)` / `agg_compare(col, i)` — вспомогательные функции для динамической SQL-агрегации.
 
@@ -102,5 +102,5 @@ app/
       python loader/teams.py
       python loader/matches.py
       python loader/match_stats.py`
-  6. Запуск сервера: `fastapi run app/main.py`
+  6. Запуск сервера: `uvicorn app.main:app --reload`
 
