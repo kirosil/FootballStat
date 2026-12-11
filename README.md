@@ -87,4 +87,20 @@ app/
 * `agg(col, how_show)` / `agg_compare(col, i)` — вспомогательные функции для динамической SQL-агрегации.
 
 ## Как запустить
-   1. Активировать папку: `.\.venv\Scripts\Activate.ps1`
+   1. Клонирование репозитория: `git clone <url-репозитория> cd FootballStat`
+   2. Создание виртуального окружения: `.\.venv\Scripts\Activate.ps1`
+   3. Установка зависимостей `pip install -r requirements.txt`
+   4. Настройка переменных окружения:
+     `# Подключение к PostgreSQL
+     DATABASE_URL=postgresql+asyncpg://postgres:ваш_пароль@localhost:5432/football
+     # Пароль для синхронных загрузчиков
+     DB_PASS=ваш_пароль
+    # Ключ API api-sports.io
+    API_PASS=ваш_api_ключ`
+  5.  Загрузка данных: Запустить загрузчики в таком порядке:
+     `python loader/leagues.py
+      python loader/teams.py
+      python loader/matches.py
+      python loader/match_stats.py`
+  6. Запуск сервера: `fastapi run app/main.py`
+
